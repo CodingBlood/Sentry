@@ -35,6 +35,13 @@ def describe_weather(code: int) -> str:
     return WEATHER_CODES.get(code, "unknown")
 
 def weather_api(city: str)-> str:
+    """Fetches the current weather for the given city
+
+        Args:
+            city: name of city to fetch weather for (example: "Delft", "Amsterdam")
+        Returns:
+            Current weather for the given city and temperature (example: "overcast and temperature is 10.3°C")
+    """
     response = requests.get(
         "https://geocoding-api.open-meteo.com/v1/search",
         params={"name": city, "count": 1},
