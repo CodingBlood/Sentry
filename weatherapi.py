@@ -42,11 +42,15 @@ def weather_api(city: str)-> str:
         Returns:
             Current weather for the given city and temperature (example: "overcast and temperature is 10.3°C")
     """
+
     response = requests.get(
         "https://geocoding-api.open-meteo.com/v1/search",
         params={"name": city, "count": 1},
         timeout=10,
     )
+    geo_data = response.json()
+    if "results" not in geo_data:
+        raise ValueError(f"City not found: {city}. Check the spelling or try a nearby larger city.")
     params = {
     	"latitude": response.json()['results'][0]['latitude'],
     	"longitude": response.json()['results'][0]['longitude'],
